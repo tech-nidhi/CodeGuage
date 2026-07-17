@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --background: #f7f6f0;
+  --foreground: #111d2e;
+  --card: #ffffff;
+  --card-foreground: #111d2e;
+  --popover: #ffffff;
+  --popover-foreground: #111d2e;
+  --primary: #111d2e;
+  --primary-foreground: #f7f6f0;
+  --secondary: #f0eee5;
+  --secondary-foreground: #111d2e;
+  --muted: #fbfbf8;
+  --muted-foreground: #5e6b7d;
+  --accent: #5a7261;
+  --accent-foreground: #ffffff;
+  --destructive: #cc4d4d;
+  --destructive-foreground: #ffffff;
+  --border: #e2dfd5;
+  --input: #ffffff;
+  --ring: #5a7261;
+  
+  /* Additional status colors */
+  --success: #5a7261;
+  --warning: #cc9b43;
+  --info: #486a87;
+  
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #0b0c15;
+  --foreground: #f8fafc;
+  --card: #131726;
+  --card-foreground: #f8fafc;
+  --popover: #0c0e17;
+  --popover-foreground: #f8fafc;
+  --primary: #f8fafc;
+  --primary-foreground: #0c0e17;
+  --secondary: #1d2238;
+  --secondary-foreground: #f8fafc;
+  --muted: #171d30;
+  --muted-foreground: #94a3b8;
+  --accent: #8fa89b;
+  --accent-foreground: #0c0e17;
+  --destructive: #f43f5e;
+  --destructive-foreground: #ffffff;
+  --border: #222940;
+  --input: #171d30;
+  --ring: #8fa89b;
+  
+  /* Additional status colors */
+  --success: #8fa89b;
+  --warning: #cc9b43;
+  --info: #648da8;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* Custom styles */
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Glow effects - using sage green and navy accents */
+.glow-card-indigo {
+  box-shadow: 0 4px 20px -2px rgba(17, 29, 46, 0.04), 0 0 25px -5px rgba(90, 114, 97, 0.12), 0 0 10px -6px rgba(90, 114, 97, 0.08);
+}
+
+.glow-card-cyan {
+  box-shadow: 0 4px 20px -2px rgba(17, 29, 46, 0.04), 0 0 25px -5px rgba(72, 106, 135, 0.12), 0 0 10px -6px rgba(72, 106, 135, 0.08);
+}
+
+.glow-card-emerald {
+  box-shadow: 0 4px 20px -2px rgba(17, 29, 46, 0.04), 0 0 25px -5px rgba(90, 114, 97, 0.12), 0 0 10px -6px rgba(90, 114, 97, 0.08);
+}
+
+/* Dark Mode Glow overrides */
+.dark .glow-card-indigo {
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4), 0 0 25px -5px rgba(143, 168, 155, 0.08), 0 0 10px -6px rgba(143, 168, 155, 0.05);
+}
+
+.dark .glow-card-cyan {
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4), 0 0 25px -5px rgba(100, 141, 168, 0.08), 0 0 10px -6px rgba(100, 141, 168, 0.05);
+}
+
+.dark .glow-card-emerald {
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4), 0 0 25px -5px rgba(143, 168, 155, 0.08), 0 0 10px -6px rgba(143, 168, 155, 0.05);
+}
+
+/* Premium gradient animations */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-gradient {
+  background: linear-gradient(-45deg, #111d2e, #5a7261, #486a87, #8fa89b);
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(240, 238, 229, 0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(90, 114, 97, 0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(90, 114, 97, 0.4);
+}
+
+/* Dark Mode Scrollbars */
+.dark ::-webkit-scrollbar-track {
+  background: rgba(29, 34, 56, 0.4);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(143, 168, 155, 0.2);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(143, 168, 155, 0.4);
+}

@@ -1,0 +1,22 @@
+# Caches
+.pytest_cache/
+__pycache__/
+*.pyc
+
+# Local Databases & Secrets
+*.db
+.env
+.env.local
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Node modules & Next build artifacts
+node_modules/
+.next/
+dist/
+build/
+out/
+.DS_Store

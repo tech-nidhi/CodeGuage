@@ -22,6 +22,7 @@ import MetricCard from '@/components/metric-card';
 import IssueCard from '@/components/issue-card';
 import CodeEditor from '@/components/code-editor';
 import { RenameModal } from '@/components/common/rename-modal';
+import { AICoach } from '@/components/ai-coach';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -211,6 +212,7 @@ export default function ReportPage() {
 
   const [customDisplayName, setCustomDisplayName] = useState<string | null>(null);
   const [isRenameOpen, setIsRenameOpen] = useState(false);
+  const [activeRightTab, setActiveRightTab] = useState<'telemetry' | 'ai-coach'>('telemetry');
 
   useEffect(() => {
     if (results?.display_name) {
@@ -518,62 +520,90 @@ export default function ReportPage() {
           </div>
         </div>
 
-        {/* Right Column (2/5): Telemetry values & key findings */}
-        <div className="xl:col-span-2 space-y-6">
-          {/* Key Findings Listing */}
-          <Card className="flex flex-col max-h-[480px]">
-            <CardHeader className="pb-3 border-b border-border/40 shrink-0">
-              <CardTitle className="text-sm font-semibold flex items-center gap-2 text-foreground">
-                <AlertOctagon className="w-4 h-4 text-amber-600" />
-                Quality Findings & Warnings ({allFindings.length})
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="flex-1 overflow-y-auto pt-4 space-y-3 pr-2">
-              {allFindings.length === 0 ? (
-                <div className="text-center py-16 text-muted-foreground text-xs flex flex-col items-center justify-center gap-2">
-                  <Sparkles className="w-6 h-6 text-accent" />
-                  <span>No architectural or quality issues flagged!</span>
-                  <span className="text-[10px] text-slate-400 block">
-                    Your code meets optimal design standards.
-                  </span>
-                </div>
-              ) : (
-                allFindings.map((finding, idx) => (
-                  <IssueCard
-                    key={idx}
-                    finding={finding}
-                    metricName={finding.metricName}
-                    onLineClick={handleLineClick}
-                  />
-                ))
-              )}
-            </CardContent>
-          </Card>
-
-          {/* Telemetry Cards Grid */}
-          <div className="space-y-4 text-left">
-            <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider font-mono">
-              Detailed Metric Telemetry
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
-              {results.metrics.map((metric) => (
-                <MetricCard
-                  key={metric.metric_name}
-                  name={metric.metric_name}
-                  score={metric.score}
-                  rawValues={metric.raw_values}
-                  findingsCount={metric.findings.length}
-                  weight={
-                    dimensions.overall_quality?.metric_weights?.[metric.metric_name] ||
-                    dimensions.readability?.metric_weights?.[metric.metric_name] ||
-                    dimensions.maintainability?.metric_weights?.[metric.metric_name] ||
-                    dimensions.complexity?.metric_weights?.[metric.metric_name] ||
-                    0.15
-                  }
-                />
-              ))}
-            </div>
+        {/* Right Column (2/5): Telemetry values, key findings, or AI Coach */}
+        <div className="xl:col-span-2 flex flex-col gap-6">
+          {/* Tab Selector Segmented Control */}
+          <div className="bg-secondary/40 border border-border/60 p-0.5 rounded-lg flex items-center justify-between font-mono text-[10px] uppercase tracking-wider shrink-0 select-none">
+            <button
+              onClick={() => setActiveRightTab('telemetry')}
+              className={`flex-1 py-1.5 rounded-md text-center font-semibold transition-all relative cursor-pointer ${
+                activeRightTab === 'telemetry' ? 'bg-primary text-primary-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              Telemetry & Findings
+            </button>
+            <button
+              onClick={() => setActiveRightTab('ai-coach')}
+              className={`flex-1 py-1.5 rounded-md text-center font-semibold transition-all relative cursor-pointer ${
+                activeRightTab === 'ai-coach' ? 'bg-primary text-primary-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              AI Engineering Coach
+            </button>
           </div>
+
+          {activeRightTab === 'telemetry' ? (
+            <>
+              {/* Key Findings Listing */}
+              <Card className="flex flex-col max-h-[480px]">
+                <CardHeader className="pb-3 border-b border-border/40 shrink-0">
+                  <CardTitle className="text-sm font-semibold flex items-center gap-2 text-foreground">
+                    <AlertOctagon className="w-4 h-4 text-amber-600" />
+                    Quality Findings & Warnings ({allFindings.length})
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="flex-1 overflow-y-auto pt-4 space-y-3 pr-2">
+                  {allFindings.length === 0 ? (
+                    <div className="text-center py-16 text-muted-foreground text-xs flex flex-col items-center justify-center gap-2">
+                      <Sparkles className="w-6 h-6 text-accent" />
+                      <span>No architectural or quality issues flagged!</span>
+                      <span className="text-[10px] text-slate-400 block">
+                        Your code meets optimal design standards.
+                      </span>
+                    </div>
+                  ) : (
+                    allFindings.map((finding, idx) => (
+                      <IssueCard
+                        key={idx}
+                        finding={finding}
+                        metricName={finding.metricName}
+                        onLineClick={handleLineClick}
+                      />
+                    ))
+                  )}
+                </CardContent>
+              </Card>
+
+              {/* Telemetry Cards Grid */}
+              <div className="space-y-4 text-left">
+                <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider font-mono">
+                  Detailed Metric Telemetry
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+                  {results.metrics.map((metric) => (
+                    <MetricCard
+                      key={metric.metric_name}
+                      name={metric.metric_name}
+                      score={metric.score}
+                      rawValues={metric.raw_values}
+                      findingsCount={metric.findings.length}
+                      weight={
+                        dimensions.overall_quality?.metric_weights?.[metric.metric_name] ||
+                        dimensions.readability?.metric_weights?.[metric.metric_name] ||
+                        dimensions.maintainability?.metric_weights?.[metric.metric_name] ||
+                        dimensions.complexity?.metric_weights?.[metric.metric_name] ||
+                        0.15
+                      }
+                    />
+                  ))}
+                </div>
+              </div>
+            </>
+          ) : (
+            <div className="flex-1 min-h-[500px]">
+              <AICoach submissionId={submissionId} />
+            </div>
+          )}
         </div>
       </div>
 

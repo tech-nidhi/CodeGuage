@@ -17,6 +17,9 @@ class Settings(BaseSettings):
     port: int = 8000
     debug: bool = False
 
+    # AI Integration
+    gemini_api_key: str | None = None
+
 
 # Module-level singleton — imported everywhere
 settings = Settings()

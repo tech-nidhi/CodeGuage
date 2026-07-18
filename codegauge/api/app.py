@@ -15,7 +15,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from api.middleware.error_handler import domain_exception_handler
-from api.routes import health, results, submissions
+from api.routes import health, results, submissions, ai
 from api.schemas.response import Envelope
 from config.settings import settings
 from domain.errors import CodeLensError
@@ -70,6 +70,7 @@ def create_app() -> FastAPI:
     app.include_router(health.router)
     app.include_router(submissions.router)
     app.include_router(results.router)
+    app.include_router(ai.router)
 
     return app
 

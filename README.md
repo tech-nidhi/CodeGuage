@@ -1,4 +1,4 @@
-# CodeLens AI — Project Startup Guide
+# CodeGauge — Project Startup Guide
 
 This workspace contains two main components:
 1. `codelens-ai`: The FastAPI backend with an AST-based analyzer and PostgreSQL.

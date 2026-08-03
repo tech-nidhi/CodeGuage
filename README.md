@@ -1,7 +1,7 @@
 # CodeGauge — Project Startup Guide
 
 This workspace contains two main components:
-1. `codelens-ai`: The FastAPI backend with an AST-based analyzer and PostgreSQL.
+1. `codeGauge-ai`: The FastAPI backend with an AST-based analyzer and PostgreSQL.
 2. `frontend`: The Next.js developer dashboard with Monaco Editor, Recharts, and Tailwind CSS.
 
 ---
@@ -37,7 +37,7 @@ The backend runs inside Docker with a PostgreSQL database.
 
 1. Navigate to the backend directory:
    ```bash
-   cd codelens-ai
+   cd codegauge
    ```
 2. Build and start the Docker containers:
    ```bash
